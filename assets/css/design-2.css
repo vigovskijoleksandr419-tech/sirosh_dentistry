@@ -1,0 +1,57 @@
+/* Варіант 2. «Сімейний»: м’які кольори, арки, великі фото, все по центру. */
+:root {
+  --bg: #f1f8f3; --surface: #fff; --text: #213c35; --muted: #48645c;
+  --accent: #2c6656; --accent-text: #fff; --line: #cfe3d8;
+  --notice-bg: #ffe39a; --notice-text: #3a2c05; --radius: 18px;
+  --apricot: #ffb78f; --apricot-text: #3d1d0b;
+}
+body { font-family: "Nunito", system-ui, sans-serif; font-size: 18px; }
+h1, h2, h3 { font-weight: 800; }
+.site-header { background: var(--bg); border: 0; }
+.btn { border-radius: 99px; min-height: 52px; font-weight: 800; }
+.btn--primary { background: var(--apricot); border-color: var(--apricot); color: var(--apricot-text); }
+.nav a { border-radius: 99px; }
+.actions { justify-content: center; }
+
+.hero-warm { text-align: center; padding-top: 20px; }
+.hero-warm h1 { max-width: 15em; margin-inline: auto; font-size: clamp(2.1rem, 7vw, 3.6rem); }
+.hero-warm > p { max-width: 32em; margin-inline: auto; }
+.notice { display: inline-block; border-radius: 26px; padding: 14px 26px; margin-bottom: 28px; max-width: 100%; }
+.notice strong { font-weight: 800; }
+
+.photo { border-radius: 28px; background-color: #dcefe6; }
+.photo--empty { border: 0; }
+.photo--arch { border-radius: 999px 999px 28px 28px; aspect-ratio: 4 / 5; max-width: 860px; margin: 32px auto 0; }
+
+.hours { text-align: center; padding: 48px 0; }
+.hours .schedule { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: none; }
+.hours .schedule li { flex-direction: column; gap: 0; background: var(--surface); border: 0; border-radius: 24px; padding: 14px 28px; }
+.hours .schedule strong { font-size: 1.3rem; }
+
+.stories { display: grid; gap: 44px; margin-bottom: 36px; }
+.story { display: grid; gap: 12px; text-align: center; align-items: center; }
+.story .photo { margin: 0; }
+.more { display: inline-block; font-weight: 800; padding: 8px 0; }
+
+.wrap > h1, .section > p { text-align: center; }
+.card { border: 0; border-radius: 28px; padding: 26px; }
+.photo--portrait { border-radius: 999px 999px 20px 20px; }
+figure.card { border-radius: 28px 28px 28px 4px; }
+.form { margin-inline: auto; background: var(--surface); padding: 24px; border-radius: 28px; }
+h2:has(+ p + .form), h2 + p:has(+ .form) { text-align: center; }
+.form input:not([type=checkbox]), .form select, .form textarea { border-radius: 14px; }
+.map { border-radius: 28px; }
+footer { background: #dcefe6; border: 0; border-radius: 40px 40px 0 0; }
+
+@media (min-width: 760px) {
+  .story { grid-template-columns: 1.2fr 1fr; gap: 48px; text-align: left; }
+  .story:nth-of-type(even) .photo { order: 2; }
+  .photo--arch { aspect-ratio: 16 / 11; }
+}
+@media (min-width: 900px) {
+  .header-row { justify-content: center; }
+  .brand-box { flex: 0 0 100%; justify-content: center; }
+  .brand { font-size: 1.35rem; max-width: none; }
+  .nav { justify-content: center; }
+  .nav ul { background: var(--surface); border-radius: 99px; padding: 5px; }
+}

@@ -1,0 +1,61 @@
+/* Варіант 3. «Естетика»: глибокий синій, слонова кістка, золото. */
+:root {
+  --bg: #0b1730; --surface: #132245; --text: #f2eee4; --muted: #b3c0da;
+  --accent: #dcbc7a; --accent-text: #0b1730; --line: #2c3f68;
+  --notice-bg: #dcbc7a; --notice-text: #0b1730; --radius: 2px;
+}
+:root { color-scheme: dark; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, .brand { font-family: "Prata", Georgia, serif; font-weight: 400; }
+a { color: var(--accent); }
+.btn { border-width: 1px; }
+.notice { background: none; color: var(--accent); border-bottom: 1px solid var(--accent); }
+.notice span { color: var(--text); }
+
+.hero-lux { display: grid; gap: 20px; padding-top: 36px; }
+.hero-lux h1 { font-size: clamp(2.5rem, 9vw, 5.6rem); line-height: 1.08; margin: 0; }
+.smile { width: 100%; max-width: 760px; margin: 12px auto 0; display: block; }
+.smile .tooth { animation: settle .7s calc(var(--i) * .12s) both cubic-bezier(.2, .7, .3, 1); }
+.smile .gum { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+@keyframes settle { from { opacity: 0; transform: translateY(26px); } }
+@media (prefers-reduced-motion: reduce) { .smile .tooth { animation: none; } }
+
+.feature { display: grid; gap: 28px; padding: 56px 0; border-top: 1px solid var(--line); margin-top: 40px; }
+.feature h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.signs { list-style: none; padding: 0; }
+.signs li { padding: 12px 0; border-bottom: 1px solid var(--line); font-family: "Prata", Georgia, serif; font-size: 1.25rem; }
+.feature .photo { width: 100%; max-width: 420px; justify-self: center; }
+.photo { border-radius: 999px 999px 0 0; background-color: var(--surface); }
+.photo--portrait { border-radius: 999px 999px 0 0; }
+
+.hours { padding: 32px 0; border-block: 1px solid var(--accent); }
+.hours .schedule { max-width: none; display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 0; }
+.hours .schedule li { flex-direction: column; border: 0; padding: 0; gap: 0; }
+.hours .schedule strong { font: 400 1.9rem "Prata", Georgia, serif; color: var(--accent); }
+
+.index-list { margin-top: 40px; }
+.row { display: block; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.row h2 { font-size: clamp(1.8rem, 6vw, 3rem); margin: 0; }
+.row p { margin: 4px 0 0; color: var(--muted); }
+.row:hover h2 { color: var(--accent); }
+
+.svc-list { margin-bottom: 20px; }
+.svc { display: grid; gap: 4px 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+.svc h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--accent); margin: 0; }
+.svc p { margin: 0; }
+
+.card { background: var(--surface); border: 0; border-top: 1px solid var(--accent); border-radius: 0; padding: 24px; }
+.form input:not([type=checkbox]), .form select, .form textarea { background-color: #f7f4ed; color: #0b1730; border-color: #f7f4ed; }
+.form .check input { accent-color: var(--accent); }
+.form-status.is-ok { color: #93e3b1; }
+.form-status.is-error { color: #ffb0a4; }
+footer { background: #081127; }
+.sticky-book { box-shadow: 0 4px 18px rgb(0 0 0 / .6); }
+
+@media (min-width: 760px) {
+  .hero-lux { grid-template-columns: 1.6fr 1fr; align-items: end; }
+  .smile { grid-column: 1 / -1; }
+  .feature { grid-template-columns: 1.4fr 1fr; gap: 64px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+  .svc { grid-template-columns: 1fr 1fr; align-items: baseline; }
+}

@@ -1,0 +1,10 @@
+# Сайт без збірки: Netlify публікує корінь репозиторію як є.
+[build]
+  publish = "."
+
+# Демо не повинно потрапляти в пошук.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"

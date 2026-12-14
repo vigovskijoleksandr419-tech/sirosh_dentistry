@@ -1,0 +1,49 @@
+/* Варіант 1. «Вивіска»: білий і синій, як фасад клініки. */
+:root {
+  --bg: #fff; --surface: #edf2fa; --text: #10213f; --muted: #45536b;
+  --accent: #1d4ea6; --accent-text: #fff; --line: #cbd6e8;
+  --notice-bg: #ffc83d; --notice-text: #10213f; --radius: 6px;
+}
+body { font-family: "Onest", system-ui, sans-serif; }
+h1, h2, h3 { letter-spacing: -.015em; }
+.site-header { border-bottom: 4px solid var(--accent); }
+.notice { text-align: left; }
+.notice .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+
+/* Перший екран — вивіска та табличка з графіком біля дверей. */
+.hero-sign { display: grid; gap: 14px; padding-top: 24px; }
+.sign { background: var(--accent); color: #fff; padding: clamp(24px, 5vw, 56px); border-radius: var(--radius); }
+.sign h1 { margin-bottom: 24px; }
+.sign-top { display: block; font-size: clamp(1.5rem, 7.8vw, 4.6rem); text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; }
+.sign-name { display: flex; align-items: center; gap: 14px; font-size: clamp(1.25rem, 5vw, 2.4rem); font-weight: 400; margin-top: 8px; }
+.sign-name::before, .sign-name::after { content: ""; height: 4px; background: #fff; flex: 0 0 clamp(18px, 5vw, 56px); }
+.sign p { max-width: 34em; }
+.sign .btn { border-color: #fff; }
+.sign .btn--primary { background: #fff; color: var(--accent); }
+.sign .btn--ghost { color: #fff; }
+.sign :focus-visible { outline-color: #ffc83d; }
+.plate { border: 3px solid var(--accent); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+.plate h2 { font-size: 1.1rem; color: var(--accent); }
+.plate .schedule { max-width: none; margin: 0; }
+.plate .schedule li { flex-direction: column; gap: 0; padding: 12px 0; }
+.plate .schedule li:last-child { border: 0; }
+.plate .schedule strong { font-size: 2rem; color: var(--accent); line-height: 1.2; }
+
+.rows { margin-top: 40px; border-top: 2px solid var(--text); }
+.row { display: grid; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.row h2 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+.row p { margin: 0; }
+.row span { color: var(--accent); text-decoration: underline; }
+.row:hover { background: var(--surface); }
+
+.svc-table { display: grid; border-top: 2px solid var(--text); margin-bottom: 20px; }
+.svc { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.svc h2 { color: var(--accent); }
+
+.card { background: none; border: 0; border-top: 3px solid var(--accent); border-radius: 0; padding: 18px 0; }
+
+@media (min-width: 760px) {
+  .hero-sign { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+  .row { grid-template-columns: 14rem 1fr auto; align-items: baseline; }
+  .svc-table { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+}
